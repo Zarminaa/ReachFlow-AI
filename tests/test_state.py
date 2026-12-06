@@ -7,9 +7,9 @@ import os
 import pytest
 import pytest_asyncio
 
-from sellbird.state import StateManager
-from sellbird.models.prospect import Prospect
-from sellbird.models.company import Company
+from reachflow.state import StateManager
+from reachflow.models.prospect import Prospect
+from reachflow.models.company import Company
 
 
 @pytest_asyncio.fixture

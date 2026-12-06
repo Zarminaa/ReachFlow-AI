@@ -2,7 +2,7 @@
 
 from types import SimpleNamespace
 
-from sellbird.fit import company_fit
+from reachflow.fit import company_fit
 
 
 def config(dnc=()):

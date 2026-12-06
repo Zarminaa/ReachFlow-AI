@@ -3,9 +3,9 @@
 **
 !Dockerfile
 !requirements.txt
-!sellbird.yaml
-!sellbird/
-!sellbird/**
+!reachflow.yaml
+!reachflow/
+!reachflow/**
 !prompts/
 !prompts/**
 !skills/

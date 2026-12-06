@@ -8,12 +8,12 @@ from types import SimpleNamespace
 import pytest
 
 from tests.test_dashboard_signals import client  # noqa: F401  (fixture)
-from sellbird import deals
-from sellbird.agents.writer import Writer, follow_up_delay, sequence_shape
-from sellbird.booking import said_they_booked
-from sellbird.config import WriterConfig
-from sellbird.email_style import BREAKUP_MAX_WORDS, FOLLOW_UP_MAX_WORDS, max_words
-from sellbird.state import MEETING_BOOKED, StateManager
+from reachflow import deals
+from reachflow.agents.writer import Writer, follow_up_delay, sequence_shape
+from reachflow.booking import said_they_booked
+from reachflow.config import WriterConfig
+from reachflow.email_style import BREAKUP_MAX_WORDS, FOLLOW_UP_MAX_WORDS, max_words
+from reachflow.state import MEETING_BOOKED, StateManager
 
 
 def run(coro):
@@ -27,9 +27,33 @@ def _sql(db, query, params=()):
     return rows
 
 
+def test_stage_event_schema_migration_preserves_rows_and_rowids(tmp_path):
+    db_path = tmp_path / "reachflow.db"
+    with sqlite3.connect(db_path) as db:
+        db.executescript("""
+            CREATE TABLE stage_events (id TEXT PRIMARY KEY, prospect_id TEXT NOT NULL,
+              from_stage TEXT DEFAULT '', to_stage TEXT NOT NULL, changed_by TEXT DEFAULT 'previous',
+              reason TEXT DEFAULT '', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+            CREATE INDEX idx_stage_events_prospect ON stage_events(prospect_id, created_at);
+            INSERT INTO stage_events (rowid, id, prospect_id, from_stage, to_stage, changed_by, reason)
+              VALUES (41, 'event-1', 'prospect-1', 'new', 'talking', 'previous', 'test');
+            PRAGMA user_version = 23;
+        """)
+
+    run(StateManager(str(db_path)).init_db())
+
+    assert _sql(str(db_path), "SELECT rowid, id, prospect_id, changed_by FROM stage_events") == [
+        (41, "event-1", "prospect-1", "previous"),
+    ]
+    changed_by = next(row for row in _sql(str(db_path), "PRAGMA table_info(stage_events)")
+                      if row[1] == "changed_by")
+    assert changed_by[4] == "'reachflow'"
+    assert _sql(str(db_path), "PRAGMA user_version") == [(24,)]
+
+
 @pytest.fixture
 def state(tmp_path):
-    sm = StateManager(str(tmp_path / "sellbird.db"))
+    sm = StateManager(str(tmp_path / "reachflow.db"))
     run(sm.init_db())
     for pid, company in (("p1", "co1"), ("p2", "co1"), ("p3", "co2")):
         _sql(sm.db_path, "INSERT INTO prospects (id, company_id, first_name, email, company, status) "
@@ -84,11 +108,11 @@ def test_everyone_has_a_stage_and_a_source(state):
     assert run(state.count_by_stage_and_source())["sources"] == {"cold_email": 2, "import": 1}
 
 
-def test_sellbird_moves_people_forward_and_never_back(state):
+def test_reachflow_moves_people_forward_and_never_back(state):
     run(state.update_prospect_status("p1", "replied"))
     assert _sql(state.db_path, "SELECT stage FROM prospects WHERE id = 'p1'") == [("talking",)]
     assert run(state.set_stage("p1", "new")) is None                 # not backwards
-    assert run(state.set_stage("p1", "won")) is None                 # Sellbird never claims a win
+    assert run(state.set_stage("p1", "won")) is None                 # ReachFlow never claims a win
     assert run(state.set_stage("p1", "proposal")) is None
     change = run(state.set_stage("p1", "proposal", by="you", reason="sent the quote", manual=True))
     assert (change["from"], change["to"], change["by"]) == ("talking", "proposal", "you")
@@ -97,7 +121,7 @@ def test_sellbird_moves_people_forward_and_never_back(state):
     assert _sql(state.db_path, "SELECT stage FROM prospects WHERE id = 'p1'") == [("won",)]
     history = run(state.get_stage_events("p1"))
     assert [(e["from_stage"], e["to_stage"], e["changed_by"]) for e in history] == [
-        ("proposal", "won", "agent"), ("talking", "proposal", "you"), ("new", "talking", "sellbird")]
+        ("proposal", "won", "agent"), ("talking", "proposal", "you"), ("new", "talking", "reachflow")]
 
 
 def test_an_opt_out_is_lost_and_undoing_it_is_talking(state):
@@ -183,7 +207,7 @@ def test_moving_a_stage_and_recording_a_meeting_from_the_dashboard(client):
 
 
 def test_the_agent_may_move_stages_and_record_bookings_but_not_more():
-    from sellbird.agent_policy import agent_may
+    from reachflow.agent_policy import agent_may
     assert agent_may("GET", "/api/pipeline") and agent_may("GET", "/api/calendar")
     assert agent_may("POST", "/api/prospects/p1/stage") and agent_may("POST", "/api/prospects/p1/meeting")
     assert not agent_may("POST", "/api/outbox/o1/approve")

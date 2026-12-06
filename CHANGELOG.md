@@ -1,6 +1,6 @@
 # Changelog
 
-Notable changes to Sellbird, called Harvey until 0.4.0. Dates are release dates; the format follows
+Notable changes to ReachFlow, called Harvey until 0.4.0. Dates are release dates; the format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) loosely and versions
 follow [semver](https://semver.org/), with the caveat that Harvey is pre-1.0 and
 minor versions can still change behaviour.
@@ -14,7 +14,7 @@ minor versions can still change behaviour.
   password, a changed password) was logged and then reported as "no new
   replies", so replies to that inbox went unread, their follow-ups could still
   go out, and nothing on Today said so. The IMAP read now raises like the Gmail
-  and Microsoft readers do: sending is held, Today and `sellbird status` show
+  and Microsoft readers do: sending is held, Today and `reachflow status` show
   "couldn't read your inbox" with the inbox, the reason and the fix, and every
   failing inbox is named rather than only the last one.
 - **Drafts held by an unread inbox no longer stop prospecting and writing.**
@@ -25,15 +25,15 @@ minor versions can still change behaviour.
 
 ## [0.5.0] - 2026-11-24
 
-**Your sales team, inside your agent.** Sellbird now lives where you already
+**Your sales team, inside your agent.** ReachFlow now lives where you already
 work: in Claude Code, Claude desktop and Codex.
 
-- **Connect in one click.** `sellbird connect`, or Connect in the dashboard
-  under Set up, Your agent, adds Sellbird to Claude Code, Claude desktop and
+- **Connect in one click.** `reachflow connect`, or Connect in the dashboard
+  under Set up, Your agent, adds ReachFlow to Claude Code, Claude desktop and
   Codex. No config files to edit, no keys pasted anywhere. Your agent gets its
   own key with limited reach.
 - **Ask your agent "What needs me?"** It answers with a card in the chat: what
-  Sellbird did, what is waiting for your OK, how each campaign is doing. One
+  ReachFlow did, what is waiting for your OK, how each campaign is doing. One
   click opens the full app beside the chat, already signed in.
 - **A new app, built around your agent.** A dock with six places (Today,
   Outbound, Inbound, People, Calendar, Numbers) and Set up. Pages open with
@@ -51,27 +51,27 @@ work: in Claude Code, Claude desktop and Codex.
 ```bash
 git pull
 pip install -e .
-sellbird connect        # once, to add Sellbird to your agents
-sellbird dashboard
+reachflow connect        # once, to add ReachFlow to your agents
+reachflow dashboard
 ```
 
 - **Your data and settings are kept.** The database gains its new tables and
   columns on first start (stages, sources, events, consent, leads, mentions,
   social posts), and each person you already have gets a stage from their
-  status. Nothing is deleted. `sellbird.yaml`,
-  `sellbird.local.yaml`, `.env`, `prompts/` and `skills/` are left as they are,
+  status. Nothing is deleted. `reachflow.yaml`,
+  `reachflow.local.yaml`, `.env`, `prompts/` and `skills/` are left as they are,
   and your dashboard sign-in still works.
 - **No config change is required.** Everything new is off or waits for you
   until you turn it on: signals still need your confirmation, texting needs
   Twilio keys and a recorded yes per person, webhooks need an address under
   `webhooks:`, and form leads need `inbound.form_senders`. Sequences keep three
   emails unless you set `writer.sequence_length`.
-- **Reconnect your agents.** If you added Sellbird to Claude Code, Claude
-  desktop or Codex by hand (or with `sellbird mcp install`), run
-  `sellbird connect`: it shows the change, replaces the old entry on your yes
+- **Reconnect your agents.** If you added ReachFlow to Claude Code, Claude
+  desktop or Codex by hand (or with `reachflow mcp install`), run
+  `reachflow connect`: it shows the change, replaces the old entry on your yes
   and keeps a copy of each settings file. Start a new Claude Code or Codex
   session; quit Claude desktop completely and open it again. Then ask "Open
-  Sellbird".
+  ReachFlow".
 - **Bookmarks still work.** The dashboard's old tab names (`#inbox`,
   `#contacts` and so on) open the matching page in the new dock.
 - **Coming from Harvey (before 0.4)?** Your files are renamed on first run
@@ -93,11 +93,11 @@ sellbird dashboard
   shift, a draft opens and closes smoothly and can reverse mid-way, and reduced
   motion keeps fades only.
 
-- **`sellbird connect`: Sellbird in your agent in one step.** It finds Claude
+- **`reachflow connect`: ReachFlow in your agent in one step.** It finds Claude
   Code, Claude desktop and Codex on this machine, shows what it will add to
   each, and adds them all on one yes; `--remove` takes it out. Claude desktop
-  is a new target (`sellbird mcp install claude-desktop` too), edited with the
-  same care as the others: merge, backup, verify, never a token, and a Sellbird
+  is a new target (`reachflow mcp install claude-desktop` too), edited with the
+  same care as the others: merge, backup, verify, never a token, and a ReachFlow
   entry it didn't write is left alone. The setup wizard ends by offering it, and Set up, Your agent has a
   Connect, Reconnect or Remove button for each agent. Those buttons answer
   only your own dashboard sign-in, never a browser pane your agent opened.
@@ -109,7 +109,7 @@ sellbird dashboard
   endings and a byte-order mark, and stops cleanly when another app has the
   file open.
 
-- **Sellbird inside your agent app.** `dashboard_open` gives your agent a
+- **ReachFlow inside your agent app.** `dashboard_open` gives your agent a
   link that opens the full dashboard in its app's browser pane, signed in.
   The link carries a one-use code that lasts two minutes, never your
   dashboard token; Set up, Your agent lists signed-in panes and signs them
@@ -121,18 +121,18 @@ sellbird dashboard
 - **The dock has seven places, as in the approved prototype.** Outbound
   (waiting for you, replies, campaigns, finding businesses, signals, social)
   and Inbound (leads, texts, mentions) replace Inbox. Set up opens with
-  *Everything Sellbird does*: every part of the suite with its state and one
+  *Everything ReachFlow does*: every part of the suite with its state and one
   button each. Views and filters are quiet text tabs on one line, a row that
   only opens something is the link itself, labels are plain words unless they
   need you, and lists sit on the page with hairlines between rows. The dock
   hides its words below 460 pixels and still fits 320.
 
-- **One recommended service per job.** `sellbird recommended` (and Set up,
-  and Today) names the one service Sellbird recommends for warmup, checking
+- **One recommended service per job.** `reachflow recommended` (and Set up,
+  and Today) names the one service ReachFlow recommends for warmup, checking
   addresses, finding businesses and finding people, and why. Finding
   businesses and people stays free by default; Today now suggests, without
   blocking, a paid option for when the free list runs thin. Every link lives
-  in `sellbird/recommended.py`, and the disclosure line names every service
+  in `reachflow/recommended.py`, and the disclosure line names every service
   whose link is an affiliate link.
 
 - **Social playbooks.** Five playbooks ship as plain files
@@ -140,28 +140,28 @@ sellbird dashboard
   local and seasonal, in their words) and you can add your own. You switch on
   the ones you want under Outbound → Social; your agent drafts posts from them
   for LinkedIn, Instagram, Facebook or X; every draft waits for your
-  approval. Sellbird posts nothing and stores no social login: you post the
+  approval. ReachFlow posts nothing and stores no social login: you post the
   approved text, or the agent you connected the account to does. Agent tools
   `social_playbooks`, `social_playbook_get`, `social_post_draft` and
   `social_post_mark_posted`, with `skills/posting_to_social.md`. See
   `docs/social.md`.
 
-- **Brand mentions.** Sellbird searches for the names and questions you
+- **Brand mentions.** ReachFlow searches for the names and questions you
   watch and lists what it finds under Inbound → Mentions: make one a lead (a
   person with the source "Mention"), copy a drafted reply to post from your
   own account, note it or skip it. Hacker News and news articles need no
   key; Reddit and YouTube use your own free keys; a web search uses your
   Serper or TinyFish key and is off until you add it. It checks every few
-  hours while Sellbird runs, never posts, and scrapes no social site. Agent
+  hours while ReachFlow runs, never posts, and scrapes no social site. Agent
   tools `mentions_list`, `mentions_check`, `mention_watch_propose`,
   `mention_update` and `mention_to_lead`, with `skills/brand_mentions.md`.
   See `docs/mentions.md`.
 
-- **Inbound leads, the local way.** Sellbird hosts no forms, so leads arrive
-  by checking in: form notification emails in an inbox Sellbird already reads
+- **Inbound leads, the local way.** ReachFlow hosts no forms, so leads arrive
+  by checking in: form notification emails in an inbox ReachFlow already reads
   become leads (`inbound.form_senders`, plus the form tools it knows), your
   agent can add one from anywhere (`lead_add`, `lead_answer_draft`,
-  `leads_list`), and so can you (Inbound → Leads, or `sellbird leads add`). A
+  `leads_list`), and so can you (Inbound → Leads, or `reachflow leads add`). A
   new lead is a person with the source "Form", a `lead.created` event, and a
   first answer drafted for the Outbox. That answer waits for your approval
   even on autopilot. What a submitter typed is kept as data and never acted
@@ -169,7 +169,7 @@ sellbird dashboard
 
 - **Five more screens in the dashboard.** *Email records* (Set up) reads MX,
   SPF, DKIM and DMARC on each domain you send from and says what to change;
-  Sellbird never writes DNS. *Opt-outs and bounces* is the never-email list
+  ReachFlow never writes DNS. *Opt-outs and bounces* is the never-email list
   with the reason for each entry, add, remove and CSV export. *Limits and
   rules* puts the stop button, every sending limit and anything that sends
   without you in one place. *Your agent* shows what your coding agent may do,
@@ -177,14 +177,14 @@ sellbird dashboard
   off at once. Each person on People opens a page of their own: the deal
   (worth, next step, notes), every email, reply and text, consent, stage
   history and meetings.
-- **`sellbird import people.csv`.** Bring your own list in. Each address is
+- **`reachflow import people.csv`.** Bring your own list in. Each address is
   checked like a found one, people on the never-email list are left out, and
   nobody is emailed: they land in People with the source "import".
 - **Agent tools** `person_get`, `person_update_deal`, `email_records`,
   `never_email_list` and `limits`.
 
 - **A consent check for calls and texts, and texts through your own Twilio.**
-  One gate in code (`sellbird/consent.py`): a stored yes for that channel, not
+  One gate in code (`reachflow/consent.py`): a stored yes for that channel, not
   opted out, not on the do-not-contact list, not in quiet hours. There is no
   first text to someone who has not opted in, and no setting turns the check
   off. Texts are drafted by you or your agent, approved by you under Inbound →
@@ -193,7 +193,7 @@ sellbird dashboard
 
 - **Events other tools can listen to.** Every reply, new lead, booking and
   stage change is recorded as an event and, when you add an address under
-  `webhooks:`, sent there as a signed POST (`Sellbird-Signature`, HMAC-SHA256)
+  `webhooks:`, sent there as a signed POST (`ReachFlow-Signature`, HMAC-SHA256)
   with retries. Works with Zapier, n8n, Make or your own code. See
   `docs/events.md` and Set up → Events and webhooks.
 
@@ -203,8 +203,8 @@ sellbird dashboard
   advice. With the option on, the Writer writes only for a prospect with a site
   finding, a startup fact, a signal or the Scout's notes, and marks the others
   `no_tip` (not left `new`, which makes the heartbeat retry them every cycle).
-  The dashboard shows them as "Nothing to write about yet", `sellbird status`
-  counts them, and `sellbird retry-writes --no-tip` puts them back in line. Off by default. The company's location
+  The dashboard shows them as "Nothing to write about yet", `reachflow status`
+  counts them, and `reachflow retry-writes --no-tip` puts them back in line. Off by default. The company's location
   is also in the Writer's facts now.
 - **An Italian `compliance.opt_out_line` passes validation.** "Non ti
   interessa? Rispondi pure e non ti scriverò più." is accepted, like the
@@ -226,14 +226,14 @@ sellbird dashboard
   names, and the site's "Équipe", "À propos" and "Nous joindre" pages are
   followed. Before, these sites fell back to the published info@ address.
 - **French opt-outs.** `compliance.opt_out_line` accepts French wording ("Pas intéressé? Répondez-moi simplement et je ne vous écrirai plus."), with or without accents; before, a French line failed validation and the whole config wouldn't load. Replies saying "non merci", "ARRÊT", "désabonnez-moi", "ne m'écrivez plus" or "pas intéressé" are caught by rule like the English, Hebrew and Spanish ones, and "Envoyé de mon iPhone" no longer hides a bare opt-out.
-- **A menu-bar app.** `sellbird tray` (macOS menu bar, Windows tray)
-  starts the dashboard when needed, starts and stops Sellbird, pauses and
-  resumes sending and opens the dashboard unlocked. `sellbird autostart
+- **A menu-bar app.** `reachflow tray` (macOS menu bar, Windows tray)
+  starts the dashboard when needed, starts and stops ReachFlow, pauses and
+  resumes sending and opens the dashboard unlocked. `reachflow autostart
   install` starts it at login. See "The menu-bar app" in
   [docs/configuration.md](docs/configuration.md).
 - **Several sending inboxes.** Besides the main mailbox, connect Gmail,
   Microsoft 365 or SMTP inboxes you already own with
-  `sellbird inboxes connect`. Their sign-ins and passwords live in the
+  `reachflow inboxes connect`. Their sign-ins and passwords live in the
   system keychain. Each new thread goes to the inbox with the most room;
   follow-ups and replies leave from the thread's own inbox. Each inbox has
   its own daily cold cap (`channels.email.per_inbox_daily_cap`, or your own
@@ -245,22 +245,22 @@ sellbird dashboard
   keychain). Your coding agent can list them and pause one, never add or
   remove one. See "Several sending inboxes" in
   [docs/configuration.md](docs/configuration.md).
-- **An MCP server for your coding agent.** `sellbird mcp install` adds
-  Sellbird to Claude Code (or Codex), showing the change first. The agent
-  reads everything Sellbird knows, estimates discovery costs and can pause
+- **An MCP server for your coding agent.** `reachflow mcp install` adds
+  ReachFlow to Claude Code (or Codex), showing the change first. The agent
+  reads everything ReachFlow knows, estimates discovery costs and can pause
   sending, through the running dashboard with its own token
   (`data/agent-token`). Every approval, setting, key, purchase and resume
   stays yours: the agent's token reaches only a short allowlist of routes.
   An extension can add tools and open its own routes to the agent. See
   "Your coding agent (MCP)" in [docs/configuration.md](docs/configuration.md).
-- **Suppressions.** Addresses and whole domains Sellbird never emails,
+- **Suppressions.** Addresses and whole domains ReachFlow never emails,
   kept in the database: an opt-out or a bounce adds the address, and
-  `sellbird suppressions` lists, adds and removes them. A suppressed domain
+  `reachflow suppressions` lists, adds and removes them. A suppressed domain
   covers its subdomains. Nothing suppressed is staged, sent, or uploaded to
   Instantly. Undoing someone's opt-out lifts its suppression too.
-  `compliance.do_not_contact` stays the hand-kept list in `sellbird.yaml`.
+  `compliance.do_not_contact` stays the hand-kept list in `reachflow.yaml`.
 - **Send rules and headers for extensions.** An extension can hold or cancel
-  an email after Sellbird's own checks, and add headers such as
+  an email after ReachFlow's own checks, and add headers such as
   `List-Unsubscribe`. An email that needs headers its inbox can't carry
   waits rather than going out without them. See [docs/extensions.md](docs/extensions.md).
 - **Mail providers take who they send as, and where their sign-in lives.**
@@ -270,49 +270,49 @@ sellbird dashboard
   caller can connect more than one inbox. Signing in as a different account
   than the inbox being connected saves nothing.
 - **Extensions.** A separate package can add dashboard routes, steps that
-  run each heartbeat cycle and `sellbird` subcommands through the
-  `sellbird.extensions` entry point, without patching Sellbird. A failing
-  extension stops Sellbird with its name; a failing step is logged and
-  skipped. `sellbird.dashboard.build_app(guard=, routers=)` serves the
+  run each heartbeat cycle and `reachflow` subcommands through the
+  `reachflow.extensions` entry point, without patching ReachFlow. A failing
+  extension stops ReachFlow with its name; a failing step is logged and
+  skipped. `reachflow.dashboard.build_app(guard=, routers=)` serves the
   dashboard for someone else, with its own sign-in and a per-request home.
   See [docs/extensions.md](docs/extensions.md).
 - **Storage and settings seams.** Every database open goes through
-  `sellbird.storage`: SQLite paths as before, or `<prefix>:<name>` for a
-  backend an extension registers (in code or through the `sellbird.storage`
-  entry point), which owns and checks its own schema. `sellbird.config.use_config`
+  `reachflow.storage`: SQLite paths as before, or `<prefix>:<name>` for a
+  backend an extension registers (in code or through the `reachflow.storage`
+  entry point), which owns and checks its own schema. `reachflow.config.use_config`
   sets the config `load_config()` returns for a task and its threads, for
-  settings kept somewhere other than `sellbird.yaml`. A self-hosted install
+  settings kept somewhere other than `reachflow.yaml`. A self-hosted install
   behaves exactly as before.
 - **Runs from a home folder, not only from a checkout.** Installed with `pip`
-  or `pipx`, Sellbird used to look for its config, prompts and skills inside
-  site-packages. Now one home folder holds them: `SELLBIRD_HOME` if set, else
+  or `pipx`, ReachFlow used to look for its config, prompts and skills inside
+  site-packages. Now one home folder holds them: `REACHFLOW_HOME` if set, else
   the checkout (unchanged), else the per-user data folder. The package ships
   the defaults and copies in what's missing on first run, never overwriting
-  your edits. The Docker image sets `SELLBIRD_HOME=/app`. See "Where your
+  your edits. The Docker image sets `REACHFLOW_HOME=/app`. See "Where your
   files live" in the README.
 - **Verifier API keys stay out of logs** (from #185 by @techity-mushtaque).
   Hunter's key now goes in the `X-API-KEY` header; Reoon and ZeroBounce only
   take it in the URL, so the `httpx` and `httpcore` loggers stay at WARNING and
-  Sellbird's own debug lines blank the key out of error text.
+  ReachFlow's own debug lines blank the key out of error text.
 - **`channels.email.min_write_score`** (default 0): the writer skips prospects
   scored below it. Scout also checks `compliance.do_not_contact` before
   reading a listed company's site or spending verification credits on it.
 - **A free Precleared key in one step** (from #121 by @gabrielaoimevbore-beep).
-  `sellbird setup` now offers to get a free key for the cold-email check with
+  `reachflow setup` now offers to get a free key for the cold-email check with
   just an email address, instead of sending people to a web page and back, and
-  `sellbird precleared-key` does the same later (`--email` asks nothing, for a
-  coding agent setting Sellbird up). The key is saved in `.env` as
+  `reachflow precleared-key` does the same later (`--email` asks nothing, for a
+  coding agent setting ReachFlow up). The key is saved in `.env` as
   `PRECLEARED_API_KEY` and never printed. When the keyless allowance (10 checks
-  a day) runs out, the Today page, `sellbird status` and the Outbox reason point
+  a day) runs out, the Today page, `reachflow status` and the Outbox reason point
   to the command. Free keys now give 100 checks a day for their first 14 days,
   then 25, and the docs say so.
 
 ### Changed
 
 - **Contributor License Agreement.** Outside contributors now sign the
-  [Sellbird CLA](CLA.md) once, by commenting on their first pull request. They
-  keep their copyright and give Sellbird a license to use the contribution in
-  any version of Sellbird, hosted included. A bot checks every pull request.
+  [ReachFlow CLA](CLA.md) once, by commenting on their first pull request. They
+  keep their copyright and give ReachFlow a license to use the contribution in
+  any version of ReachFlow, hosted included. A bot checks every pull request.
   The DCO sign-off stays.
 
 - **Today, by importance.** One column: the answer, the four numbers, Finish
@@ -333,18 +333,18 @@ sellbird dashboard
   ready. The postal address, opt-out line, booking link and your form's sender
   address can now be edited in the dashboard.
 - **Inbound and signals as steps.** Leads from your website is three steps:
-  an inbox Sellbird reads, your form's emails sent there, a test. Choosing
-  signals is a named setup step, and People links to what Sellbird looks for.
+  an inbox ReachFlow reads, your form's emails sent there, a test. Choosing
+  signals is a named setup step, and People links to what ReachFlow looks for.
 - **The chat cards match the dashboard.** Today, Waiting for you and a campaign
   report open with the answer sentence, show stat tiles with sparklines and the
   change against the period before, and mark what only you can approve. They
-  still only show and link. A button turns the Sellbird tab you already have
+  still only show and link. A button turns the ReachFlow tab you already have
   open (a side panel, a pane or your browser) to that page, through a new
   "go to" channel: only a page name travels, never a token or a code, and only
   signed-in tabs listen. With no tab open the app may open a one-use sign-in
   link (Codex won't: it opens only https links from a card); otherwise the card
-  says to open Sellbird first. A card never posts into the chat. Claude Code
-  doesn't yet pass a card's clicks on to Sellbird, so each card also carries a
+  says to open ReachFlow first. A card never posts into the chat. Claude Code
+  doesn't yet pass a card's clicks on to ReachFlow, so each card also carries a
   pass and posts the click straight to the dashboard (`POST
   /api/navigate/card`, the one route open cross-origin). A pass can only
   switch the page of a tab that is already open and signed in, lasts 30
@@ -352,7 +352,7 @@ sellbird dashboard
   browser won't let a card reach this machine, the card says so and offers a
   prompt to copy instead. Cards fill the width the app gives them.
 - **Set up in groups** (Get started, Sending, Finding people, Inbound, Your
-  agent, Account, Everything Sellbird does) with an index when there is room.
+  agent, Account, Everything ReachFlow does) with an index when there is room.
   Whole rows open what they are about on People, Companies, Leads and Replies.
 
 - **Sequences have no fixed length.** `writer.sequence_length` (default 3) sets
@@ -360,24 +360,24 @@ sellbird dashboard
   for exactly three and drop anything past five. Follow-ups to a person stop
   on a reply, a booked meeting or an opt-out.
 - **Every person has a stage and a source.** Stages are new, talking, meeting
-  booked, proposal, won and lost. Sellbird moves people forward as things
+  booked, proposal, won and lost. ReachFlow moves people forward as things
   happen and never backwards; you or your agent set proposal and won. Source
   says where they came from (cold email, import and so on). People, Numbers
   and the new `/api/pipeline` show both.
 - **A booking stops follow-ups.** Mark a meeting on People, let your agent
-  record it (`meeting_record`), or let Sellbird catch a reply that says "I
+  record it (`meeting_record`), or let ReachFlow catch a reply that says "I
   booked a time": queued emails to that person and their colleagues are
   cancelled and they move to meeting booked. Calendar shows timed meetings
   and your booking link.
 
 - **The dashboard has a new frame.** The 15-tab sidebar is replaced by a dock
   with six places (Today, Inbox, People, Calendar, Numbers, Set up), in the
-  Pale Harbor colours with the real Sellbird logo. Every earlier tab is still
+  Pale Harbor colours with the real ReachFlow logo. Every earlier tab is still
   there, inside one of the six. The layout sizes to its own container, so it
   works at 320 pixels wide inside an agent's panel as well as full width, in
   light and dark. Calendar and Numbers are new screens over data the engine
   already kept. Screens have addresses (`#outbox`, `#signals`).
-- **The writer sees what Sellbird read off a company's own site.** The free
+- **The writer sees what ReachFlow read off a company's own site.** The free
   homepage signals (no structured data, a site untouched for six months, a very
   small sitemap, AI crawlers blocked) were collected but
   never reached the writer's prompt, so an email asked to name one concrete
@@ -393,7 +393,7 @@ sellbird dashboard
 - **The cold-email check takes a sender based in any of Precleared's
   fourteen countries.** `compliance.precleared.sender_country` accepts GB, US,
   CA, DE, FR, AU, IE, NL, ES, IT, LV, AE, EG and QA (`UK`, `USA` and `UAE` are
-  read as their codes), where it took only GB or US; `sellbird setup` asks for
+  read as their codes), where it took only GB or US; `reachflow setup` asks for
   a two-letter code and lists them when the answer isn't one. A sender whose
   timezone is Europe/London is told the check is recommended for them and
   offered GB as their country; it still waits for their yes. The docs say a
@@ -432,7 +432,7 @@ sellbird dashboard
   asks the reader to send money (wire or bank transfer, IBAN, crypto, gift
   cards and the like), as it already did for links to domains that aren't
   yours. A planted "call this number instead" can't go out on its own.
-- **Training reads your website as data.** The pages `sellbird train` crawls
+- **Training reads your website as data.** The pages `reachflow train` crawls
   are fenced as untrusted text, like replies and research already were, so
   a comment or review on your site can't steer what training writes into
   every later email.
@@ -441,41 +441,41 @@ sellbird dashboard
 
 - **Instantly's daily cap counts your local day, not UTC** (from #177 by
   @solvejet-team), so the cap resets at your midnight.
-- **A fresh install reads right with nothing in it.** `sellbird status` prints
+- **A fresh install reads right with nothing in it.** `reachflow status` prints
   the number of prospects instead of a raw `{}`, and the postal-address
   warning says cold emails *will* go out without one rather than that they
-  are. `sellbird warmup` no longer checks `yourcompany.com`, the example
+  are. `reachflow warmup` no longer checks `yourcompany.com`, the example
   address in the template, as if it were yours. The browser tab's title
   follows the page you are on. The setup wizard's banner lines up again.
-- **Hosted Sellbird isn't promised before it ships.** Connect, Your agent and
-  Everything Sellbird does no longer send ChatGPT users or the phone line and
+- **Hosted ReachFlow isn't promised before it ships.** Connect, Your agent and
+  Everything ReachFlow does no longer send ChatGPT users or the phone line and
   hosted forms to a hosted version that isn't out yet.
 
 ## [0.4.0] - 2026-11-06
 
 ### Changed
 
-- **Harvey is now Sellbird.** The package, the `sellbird` command,
-  `sellbird.yaml` and `sellbird.local.yaml`, `data/sellbird.db`, `SELLBIRD_*`
+- **Harvey is now ReachFlow.** The package, the `reachflow` command,
+  `reachflow.yaml` and `reachflow.local.yaml`, `data/reachflow.db`, `REACHFLOW_*`
   settings and the Docker service all carry the new name. An existing clone
-  upgrades with `git pull && pip install -e .`. On first run Sellbird moves
+  upgrades with `git pull && pip install -e .`. On first run ReachFlow moves
   `harvey.local.yaml` and `data/harvey.*` to the new names. It never
   overwrites, and waits while a Harvey process is still running.
   `HARVEY_*` settings still apply. `harvey` and `python -m harvey` keep
   working for now and say they moved. See "Upgrading from Harvey" in the
   README. After an upgrade moves files, the dashboard's Today screen says
-  "Harvey is now Sellbird" once, until you dismiss it.
+  "Harvey is now ReachFlow" once, until you dismiss it.
 - **The agent no longer calls itself by the product's name.** The prompts
   described the model as Harvey ("like Harvey Specter"), and the default and
   trained sender was Harvey at harvey@your-domain. The default sender is now
   Alex. Messages saved before the rename still count as ours in reply
   history.
-- **Logo.** The dashboard shows the Sellbird swallow and favicon.
-- **License: AGPL-3.0.** From 0.4.0 Sellbird is licensed under the GNU
+- **Logo.** The dashboard shows the ReachFlow swallow and favicon.
+- **License: AGPL-3.0.** From 0.4.0 ReachFlow is licensed under the GNU
   Affero General Public License v3.0 only. Releases up to 0.3.x stay MIT, and
   that code keeps its MIT notice in `NOTICE`. New commits are signed off
   under the Developer Certificate of Origin (see `CONTRIBUTING.md`).
-- **A shorter README.** The front page covers what Sellbird does, the quick
+- **A shorter README.** The front page covers what ReachFlow does, the quick
   start and upgrading from Harvey. The detailed sections moved unchanged into
   `docs/`, with a new dashboard recording and screenshots. Added
   `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md` and issue and pull
